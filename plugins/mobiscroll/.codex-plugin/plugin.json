@@ -7,7 +7,7 @@
     "email": "support@mobiscroll.com",
     "url": "https://mobiscroll.com"
   },
-  "homepage": "https://mobiscroll.com/docs/vue/guides/ai-integration",
+  "homepage": "https://mobiscroll.com/docs/tooling/agents",
   "repository": "https://github.com/acidb/mobiscroll-marketplace",
   "license": "MIT",
   "keywords": ["mobiscroll", "calendar", "eventcalendar", "scheduler", "timeline", "agenda", "datepicker", "ui", "select", "popup", "forms", "alerts", "notifications", "connect", "oauth", "calendar-sync", "webhooks"],

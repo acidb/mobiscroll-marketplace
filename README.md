@@ -61,7 +61,7 @@ claude mcp add --transport http mobiscroll https://mcp.mobiscroll.com/
 ```
 
 Full setup for Claude Code, Codex, Cursor and GitHub Copilot:
-https://mobiscroll.com/docs/guides/ai-integration
+https://mobiscroll.com/docs/tooling/agents
 
 ## Plugin Documentation
 
