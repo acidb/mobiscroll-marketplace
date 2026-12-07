@@ -5,6 +5,13 @@ All notable changes to the Mobiscroll plugin marketplace will be documented in t
 The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- `mobiscroll-ui` skill, Step 0: `npm install` without the CLI fails with 404 (public registry) or 403 (npm.mobiscroll.com). A new step 5: the CLI's **Next steps** block (tell the user what it did, do what it lists under "Left") and its AI setup (the Mobiscroll MCP server in the project's editor configs and a note in `AGENTS.md`, left out with `--skip-ai-setup`). A project with Mobiscroll UI from a download still runs the config: it installs nothing from npm. Release together with the Mobiscroll CLI release that adds the AI setup, the stylesheet for React and Vue, the Next steps block and the download check, and with MCP server 2.3.0.
+- `mobiscroll-ui` skill, Step 1: a new item 6, check the stylesheet in every project, with `resolveEnvironment`'s `setup.stylesheet` (MCP server 2.3.0): the CLI adds it for Angular, React and Vue where it can, and only prints the line for JavaScript and jQuery.
+
 ## [1.1.2] - 2026-11-20
 
 ### Changed

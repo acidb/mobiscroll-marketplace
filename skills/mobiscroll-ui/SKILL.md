@@ -29,8 +29,8 @@ Before anything else, check whether Mobiscroll UI is already installed:
 - If found → **Mobiscroll UI is installed. Skip this section entirely and proceed to Step 1.**
 
 **Only if Mobiscroll UI is NOT installed**, set it up with the Mobiscroll CLI. Mobiscroll UI packages
-come from a private registry: `npm install @mobiscroll/<framework>` fails with 403 until the CLI has
-set up the project. Do exactly this:
+come from a private registry: `npm install @mobiscroll/<framework>` fails (404 from the public npm
+registry, 403 from npm.mobiscroll.com) until the CLI has set up the project. Do exactly this:
 
 1. In the project root, run:
 
@@ -49,6 +49,15 @@ set up the project. Do exactly this:
    If it prints "No active licence ... installing the trial", tell the user the project uses the
    trial. After the install, if the CLI prints a warning about the trial (not started yet, or ended),
    show it to the user with its link.
+5. The CLI ends with a **Next steps** block: tell the user what it did, and do what it lists under
+   "Left" (for example a stylesheet line it couldn't place, or starting the trial). As its last step
+   it also adds the Mobiscroll MCP server to the project's editor configs (`.mcp.json`,
+   `.cursor/mcp.json`, `.vscode/mcp.json`) and a short Mobiscroll note to `AGENTS.md`; tell the user
+   which files it wrote. If they don't want them, add `--skip-ai-setup` to the command.
+
+If the project has Mobiscroll UI from a download (`mobiscroll.*.min.js` files) instead of npm, still
+run the same command: it installs nothing from npm, which would add a second copy, and only adds the
+MCP server and the note.
 
 **Never run `npm login`, never write the token into `.npmrc` yourself, and never run `npm install`
 for a Mobiscroll UI package directly** — the CLI handles all of it. (The Mobiscroll Connect SDK,
@@ -90,6 +99,12 @@ send it the content it needs:
    is loaded from a CDN), call again with BOTH `framework` and `noPackageJsonReason`
    (`cdn` or `no-package-json-found-after-search`).
 5. If you still can't determine the framework, ask the user.
+6. **Check the stylesheet**, whether you just installed Mobiscroll UI or it was already there. The
+   answer's `setup.stylesheet` gives the line for this project and what to check: the app must load
+   `mobiscroll.min.css` once (Angular: in the `styles` array of `angular.json`), or it builds and
+   runs but the components render unstyled, with no error. The CLI adds it for Angular, React and
+   Vue where it can, and only prints the line for JavaScript and jQuery. Search the project for
+   `mobiscroll.min.css`; if nothing loads it, add it as the framework skill shows.
 
 **Lock the framework for the rest of the session.** Never mix framework patterns.
 
