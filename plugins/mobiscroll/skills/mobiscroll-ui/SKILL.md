@@ -35,14 +35,16 @@ registry, 403 from npm.mobiscroll.com) until the CLI has set up the project. Do 
 1. In the project root, run:
 
    ```bash
-   npm install -g @mobiscroll/cli
-   mobiscroll config <framework> --yes --no-wait   # vue | react | angular | javascript | jquery
+   npx -y @mobiscroll/cli@latest config <framework> --yes --no-wait   # vue | react | angular | javascript | jquery
    ```
+
+   npx runs the newest CLI without installing it; the commands the CLI prints then use the same npx
+   form.
 
 2. The command prints a sign-in link and a code, then stops. Show both to the user and ask them
    to approve the sign-in in their browser. **Never approve it yourself, never open or fill in the
    page, and never ask for the user's password.**
-3. After the user says they approved (within 10 minutes), run the same `mobiscroll config` command
+3. After the user says they approved (within 10 minutes), run the same command
    again. It picks up the sign-in, saves the token in the project's `.npmrc` and installs the correct
    `@mobiscroll/<framework>` package.
 4. Without a license, or when the license doesn't cover this framework, the CLI installs the trial.
