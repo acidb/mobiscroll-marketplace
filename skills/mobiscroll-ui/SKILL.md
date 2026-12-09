@@ -49,8 +49,8 @@ registry, 403 from npm.mobiscroll.com) until the CLI has set up the project. Do 
    `@mobiscroll/<framework>` package.
 4. Without a license, or when the license doesn't cover this framework, the CLI installs the trial.
    If it prints "No active licence ... installing the trial", tell the user the project uses the
-   trial. After the install, if the CLI prints a warning about the trial (not started yet, or ended),
-   show it to the user with its link.
+   trial. After the install, if the CLI prints a line about the trial (it starts in the browser tab
+   the approval opened, not started yet, or ended), show it to the user with its link.
 5. The CLI ends with a **Next steps** block: tell the user what it did, and do what it lists under
    "Left" (for example a stylesheet line it couldn't place, or starting the trial). As its last step
    it also adds the Mobiscroll MCP server to the project's editor configs (`.mcp.json`,
